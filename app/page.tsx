@@ -1,5 +1,7 @@
-'use clinet'
-import { useState, useRef } from "react";
+'use client'
+// @ts-nocheck
+import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 
 // ─── SINGLE SOURCE OF TRUTH — edit TASKS_JSON to change all tasks ─────────────
 const TASKS_JSON = {
@@ -90,6 +92,7 @@ const TASKS_JSON = {
 // ─── Derived config from JSON meta ────────────────────────────────────────────
 const { categories: CATS, priorities: PRIS, labels: ALL_LABELS, branches: BRANCHES } = TASKS_JSON.meta;
 const COLUMNS = [
+  { id:"today", label:"Today", accent:"#f43f5e" },
   { id:"backlog", label:"Backlog", accent:"#6366f1" },
   { id:"inprogress", label:"In Progress", accent:"#f59e0b" },
   { id:"review", label:"Review / Test", accent:"#06b6d4" },
@@ -111,7 +114,7 @@ const lc = l => LP[l.charCodeAt(0) % LP.length];
 const uid = () => Math.random().toString(36).slice(2,10);
 const fmtD = d => d ? new Date(d).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"2-digit"}) : null;
 const overdue = (d,col) => d && col!=="done" && new Date(d)<new Date();
-const iStyle = {width:"100%",background:"#111827",border:"1px solid #1e2d40",borderRadius:8,padding:"8px 11px",color:"#e2e8f0",fontSize:13,outline:"none",boxSizing:"border-box",fontFamily:"inherit"};
+const iStyle = {width:"100%",background:"#111827",border:"1px solid #1e2d40",borderRadius:8,padding:"8px 11px",color:"#e2e8f0",fontSize:13,outline:"none",boxSizing:"border-box" as const,fontFamily:"inherit"};
 const bPri = {background:"linear-gradient(135deg,#6366f1,#7c3aed)",color:"#fff",border:"none",borderRadius:8,padding:"9px 20px",fontSize:13,fontWeight:700,cursor:"pointer"};
 const bSec = {background:"#111827",color:"#94a3b8",border:"1px solid #1e2d40",borderRadius:8,padding:"9px 20px",fontSize:13,fontWeight:600,cursor:"pointer"};
 
@@ -136,7 +139,7 @@ function SubBar({ subtasks }) {
 // ─── Modal ────────────────────────────────────────────────────────────────────
 function Modal({ task, onSave, onClose }) {
   const isNew = !task?.id;
-  const [f, setF] = useState(task || {title:"",desc:"",category:"Dev",priority:"Medium",due:"",assignee:"",branch:"feat/appointment-workflow",labels:[],column:"backlog",subtasks:[]});
+  const [f, setF] = useState(task || {title:"",desc:"",category:"Dev",priority:"Medium",due:"",assignee:"",branch:"feat/appointment-workflow",labels:[],column:"today",subtasks:[]});
   const [ns, setNs] = useState("");
   const set = (k,v) => setF(p=>({...p,[k]:v}));
   const tgl = l => set("labels", f.labels.includes(l)?f.labels.filter(x=>x!==l):[...f.labels,l]);
@@ -215,8 +218,8 @@ function Card({ task, onEdit, onDelete, onTogSub }) {
       <div style={{display:"flex",justifyContent:"space-between",gap:8,marginBottom:8}}>
         <span style={{fontSize:12.5,fontWeight:600,color:"#c4d3e8",lineHeight:1.4,flex:1}}>{task.title}</span>
         <div style={{display:"flex",gap:3,flexShrink:0,opacity:hov?1:0,transition:"opacity .15s"}}>
-          <IB title="Edit" onClick={e=>{e.stopPropagation();onEdit(task);}}>✎</IB>
-          <IB title="Delete" del onClick={e=>{e.stopPropagation();onDelete(task.id);}}>✕</IB>
+          <IB title="Edit" del={false} onClick={e=>{e.stopPropagation();onEdit(task);}}>✎</IB>
+          <IB title="Delete" del={true} onClick={e=>{e.stopPropagation();onDelete(task.id);}}>✕</IB>
         </div>
       </div>
       <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:6}}>
@@ -234,8 +237,8 @@ function Card({ task, onEdit, onDelete, onTogSub }) {
         <div style={{borderTop:"1px solid #111d30",paddingTop:9,marginTop:8}}>
           {task.desc && <p style={{margin:"0 0 8px",fontSize:11,color:"#3d5270",lineHeight:1.55}}>{task.desc}</p>}
           <div style={{display:"flex",gap:10,flexWrap:"wrap",marginBottom:task.subtasks?.length?8:0}}>
-            {task.due && <Meta ic="📅" c={od?"#f87171":"#334155"}>{fmtD(task.due)}</Meta>}
-            {task.assignee && <Meta ic="👤" c="#334155">{task.assignee}</Meta>}
+            {task.due && <Meta ic="📅" mono={false} c={od?"#f87171":"#334155"}>{fmtD(task.due)}</Meta>}
+            {task.assignee && <Meta ic="👤" mono={false} c="#334155">{task.assignee}</Meta>}
             {task.branch && <Meta ic="⎇" c="#334155" mono>{task.branch}</Meta>}
           </div>
           {task.subtasks?.length > 0 && (
@@ -261,16 +264,18 @@ const Meta = ({ic,c,children,mono}) => <span style={{fontSize:10,color:c,display
 const IB = ({onClick,title,del,children}) => (
   <button title={title} onClick={onClick}
     style={{background:"none",border:"none",color:del?"#2a1010":"#1e3050",cursor:"pointer",fontSize:12,padding:"2px 4px",borderRadius:4,lineHeight:1,transition:"all .1s"}}
-    onMouseEnter={e=>{e.target.style.color=del?"#f87171":"#7c9cbf";e.target.style.background=del?"#350a0a":"#111d30";}}
-    onMouseLeave={e=>{e.target.style.color=del?"#2a1010":"#1e3050";e.target.style.background="none";}}>{children}</button>
+    onMouseEnter={(e: any)=>{(e.target as HTMLButtonElement).style.color=del?"#f87171":"#7c9cbf";e.target.style.background=del?"#350a0a":"#111d30";}}
+    onMouseLeave={(e: any)=>{(e.target as HTMLButtonElement).style.color=del?"#2a1010":"#1e3050";e.target.style.background="none";}}>{children}</button>
 );
 
 // ─── Board Column ─────────────────────────────────────────────────────────────
-function Col({ col, tasks, draggingId, onDragStart, onDrop, onEdit, onDelete, onTogSub, onAdd }) {
+function Col({ col, tasks, draggingId, onDragStart, onDragOver, onDrop, onEdit, onDelete, onTogSub, onAdd }) {
   const [over, setOver] = useState(false);
+  const [dragOverIndex, setDragOverIndex] = useState(null);
   const allSubs = tasks.reduce((a,t)=>a+(t.subtasks?.length||0),0);
   const doneSubs = tasks.reduce((a,t)=>a+(t.subtasks?.filter(s=>s.done).length||0),0);
   const pct = allSubs ? Math.round(doneSubs/allSubs*100) : 0;
+  
   return (
     <div style={{flex:"0 0 288px",minWidth:260,display:"flex",flexDirection:"column"}}>
       <div style={{padding:"11px 14px 10px",background:"#080d18",borderRadius:"12px 12px 0 0",borderBottom:`2px solid ${col.accent}`}}>
@@ -293,13 +298,23 @@ function Col({ col, tasks, draggingId, onDragStart, onDrop, onEdit, onDelete, on
       </div>
       <div
         onDragOver={e=>{e.preventDefault();setOver(true);}}
-        onDragLeave={()=>setOver(false)}
-        onDrop={e=>{e.preventDefault();setOver(false);onDrop(col.id);}}
-        style={{flex:1,minHeight:200,padding:"9px 8px",background:over?col.accent+"0a":"transparent",border:`1px dashed ${over?col.accent+"55":"#0e1825"}`,borderTop:"none",borderRadius:"0 0 12px 12px",display:"flex",flexDirection:"column",gap:8,transition:"background .15s, border-color .15s"}}>
-        {tasks.map(t=>(
-          <div key={t.id} draggable onDragStart={()=>onDragStart(t.id)}
-            style={{opacity:draggingId===t.id?0.3:1,transition:"opacity .15s",cursor:"grab"}}>
-            <Card task={t} onEdit={onEdit} onDelete={onDelete} onTogSub={onTogSub}/>
+        onDragLeave={()=>{setOver(false);setDragOverIndex(null);}}
+        onDrop={e=>{e.preventDefault();setOver(false);setDragOverIndex(null);onDrop(col.id,-1);}}
+        style={{flex:1,padding:"9px 8px",background:over?col.accent+"0a":"transparent",border:`1px dashed ${over?col.accent+"55":"#0e1825"}`,borderTop:"none",borderRadius:"0 0 12px 12px",display:"flex",flexDirection:"column",gap:8,transition:"background .15s, border-color .15s"}}>
+        {tasks.map((t,idx)=>(
+          <div key={t.id}>
+            <div
+              draggable
+              onDragStart={()=>onDragStart(t.id,col.id,idx)}
+              onDragOver={e=>{e.preventDefault();e.stopPropagation();setDragOverIndex(idx);onDragOver(col.id,idx);}}
+              onDragLeave={()=>setDragOverIndex(null)}
+              onDrop={e=>{e.preventDefault();e.stopPropagation();setDragOverIndex(null);onDrop(col.id,idx);}}
+              style={{opacity:draggingId===t.id?0.3:1,transition:"opacity .15s",cursor:"grab",position:"relative"}}>
+              {dragOverIndex===idx && draggingId!==t.id && (
+                <div style={{position:"absolute",top:-4,left:0,right:0,height:2,background:col.accent,borderRadius:99,zIndex:10}}/>
+              )}
+              <Card task={t} onEdit={onEdit} onDelete={onDelete} onTogSub={onTogSub}/>
+            </div>
           </div>
         ))}
         {tasks.length===0&&<div style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",color:"#111d30",fontSize:11,fontStyle:"italic",userSelect:"none"}}>Drop tasks here</div>}
@@ -319,11 +334,119 @@ export default function App() {
   const [fLbl, setFLbl] = useState("All");
   const [fBr, setFBr] = useState("All");
   const [sort, setSort] = useState("none");
+  const [saving, setSaving] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const drag = useRef(null);
+  const dragSource = useRef({id:null,column:null,index:null});
+  const dragTarget = useRef({column:null,index:null});
+
+  // Load tasks from JSON file on mount
+  useEffect(() => {
+    const loadTasks = async () => {
+      try {
+        const res = await fetch('/api/tasks');
+        const data = await res.json();
+        if (data.tasks) {
+          setTasks(data.tasks);
+        }
+        setLoaded(true);
+      } catch (error) {
+        console.error('❌ Failed to load tasks:', error);
+        setLoaded(true);
+      }
+    };
+    loadTasks();
+  }, []);
+
+  // Auto-save to JSON file whenever tasks change
+  useEffect(() => {
+    if (!loaded) return; // Don't save on initial load
+    
+    const saveToFile = async () => {
+      setSaving(true);
+      try {
+        await fetch('/api/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tasks })
+        });
+        console.log('✅ Tasks saved to JSON');
+      } catch (error) {
+        console.error('❌ Failed to save tasks:', error);
+      } finally {
+        setTimeout(() => setSaving(false), 500);
+      }
+    };
+    
+    // Debounce saves - wait 1 second after last change
+    const timer = setTimeout(saveToFile, 1000);
+    return () => clearTimeout(timer);
+  }, [tasks, loaded]);
 
   const save = t => { setTasks(ts=>ts.some(x=>x.id===t.id)?ts.map(x=>x.id===t.id?t:x):[...ts,t]); setModal(null); };
   const del = id => { setTasks(ts=>ts.filter(t=>t.id!==id)); setDelId(null); };
   const togSub = (tid,sid) => setTasks(ts=>ts.map(t=>t.id===tid?{...t,subtasks:t.subtasks.map(s=>s.id===sid?{...s,done:!s.done}:s)}:t));
+
+  const handleDragStart = (id,column,index) => {
+    dragSource.current = {id,column,index};
+    drag.current = id;
+  };
+
+  const handleDragOver = (column,index) => {
+    dragTarget.current = {column,index};
+  };
+
+  const handleDrop = (targetColumn,targetIndex) => {
+    const sourceId = dragSource.current.id;
+    const sourceColumn = dragSource.current.column;
+    const sourceIndex = dragSource.current.index;
+
+    if (!sourceId) return;
+
+    setTasks(ts => {
+      const newTasks = [...ts];
+      const taskIndex = newTasks.findIndex(t=>t.id===sourceId);
+      if (taskIndex === -1) return ts;
+
+      const task = {...newTasks[taskIndex]};
+      
+      // If dropping in same column, reorder
+      if (sourceColumn === targetColumn && targetIndex !== -1) {
+        const colTasks = newTasks.filter(t=>t.column===targetColumn);
+        const oldIndex = colTasks.findIndex(t=>t.id===sourceId);
+        
+        if (oldIndex !== -1 && oldIndex !== targetIndex) {
+          // Remove from old position
+          newTasks.splice(taskIndex, 1);
+          
+          // Calculate new position in full array
+          const beforeTasks = newTasks.filter((t,i)=>t.column===targetColumn && i<targetIndex);
+          const insertIndex = newTasks.findIndex(t=>t.column===targetColumn) + targetIndex;
+          
+          // Insert at new position
+          newTasks.splice(insertIndex >= 0 ? insertIndex : newTasks.length, 0, task);
+        }
+      } else {
+        // Moving to different column or to end of same column
+        task.column = targetColumn;
+        newTasks[taskIndex] = task;
+        
+        if (targetIndex !== -1 && sourceColumn !== targetColumn) {
+          // Reorder in new column
+          newTasks.splice(taskIndex, 1);
+          const colTasks = newTasks.filter(t=>t.column===targetColumn);
+          const insertIndex = newTasks.findIndex(t=>t.column===targetColumn) + targetIndex;
+          newTasks.splice(insertIndex >= 0 ? insertIndex : newTasks.length, 0, task);
+        }
+      }
+      
+      return newTasks;
+    });
+
+    drag.current = null;
+    dragSource.current = {id:null,column:null,index:null};
+    dragTarget.current = {column:null,index:null};
+  };
 
   const fil = tasks.filter(t=>{
     if(q&&!t.title.toLowerCase().includes(q.toLowerCase())&&!t.desc?.toLowerCase().includes(q.toLowerCase())) return false;
@@ -352,7 +475,7 @@ export default function App() {
     <div style={{minHeight:"100vh",background:"#050a10",fontFamily:"'DM Sans','Segoe UI',sans-serif",color:"#e2e8f0"}}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
-        *{box-sizing:border-box;} ::selection{background:#6366f133;}
+        *{box-sizing:border-box;} @keyframes spin{to{transform:rotate(360deg);}} ::selection{background:#6366f133;}
         ::-webkit-scrollbar{width:4px;height:4px;} ::-webkit-scrollbar-track{background:#050a10;} ::-webkit-scrollbar-thumb{background:#1e2d40;border-radius:99px;}
         select option{background:#080d18;} input[type=date]::-webkit-calendar-picker-indicator{filter:invert(0.3);}
       `}</style>
@@ -360,7 +483,9 @@ export default function App() {
       {/* Header */}
       <header style={{height:52,borderBottom:"1px solid #0a1020",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 20px",position:"sticky",top:0,zIndex:200,background:"#050a10cc",backdropFilter:"blur(20px)"}}>
         <div style={{display:"flex",alignItems:"center",gap:10}}>
-          <div style={{width:30,height:30,borderRadius:8,background:"linear-gradient(135deg,#4f46e5,#9333ea)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,flexShrink:0}}>🦷</div>
+          <div style={{width:30,height:30,borderRadius:8,overflow:"hidden",flexShrink:0}}>
+            <Image src="/simple_logo_255.png" alt="dentdz" width={30} height={30} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+          </div>
           <div style={{lineHeight:1.1}}>
             <div style={{fontFamily:"'Space Mono',monospace",fontWeight:700,fontSize:13,color:"#dde8f5",letterSpacing:"-0.02em"}}>dentdz</div>
             <div style={{fontSize:9,color:"#1e3050",fontWeight:600,letterSpacing:"0.07em",textTransform:"uppercase"}}>project board</div>
@@ -377,9 +502,15 @@ export default function App() {
             </div>
           </div>
         </div>
-        <button onClick={()=>setModal({mode:"add"})} style={{...bPri,fontSize:12,padding:"7px 16px",display:"flex",alignItems:"center",gap:6}}>
-          <span style={{fontSize:16,lineHeight:1}}>+</span>New Task
-        </button>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          {saving && <span style={{fontSize:11,color:"#10b981",display:"flex",alignItems:"center",gap:5}}><span style={{animation:"spin 1s linear infinite",display:"inline-block"}}>⟳</span>Saving...</span>}
+          <a href="/stats" style={{...bSec,fontSize:12,padding:"7px 16px",display:"flex",alignItems:"center",gap:6,textDecoration:"none"}}>
+            📊 Stats
+          </a>
+          <button onClick={()=>setModal({mode:"add"})} style={{...bPri,fontSize:12,padding:"7px 16px",display:"flex",alignItems:"center",gap:6}}>
+            <span style={{fontSize:16,lineHeight:1}}>+</span>New Task
+          </button>
+        </div>
       </header>
 
       {/* Toolbar */}
@@ -400,11 +531,12 @@ export default function App() {
 
       {/* Board */}
       <div style={{padding:"18px 20px",overflowX:"auto",minHeight:"calc(100vh - 106px)"}}>
-        <div style={{display:"flex",gap:14,minWidth:"fit-content",alignItems:"flex-start"}}>
+        <div style={{display:"flex",gap:14,minWidth:"fit-content",alignItems:"stretch"}}>
           {COLUMNS.map(col=>(
             <Col key={col.id} col={col} tasks={byCol(col.id)} draggingId={drag.current}
-              onDragStart={id=>{drag.current=id;}}
-              onDrop={colId=>{if(drag.current){setTasks(ts=>ts.map(t=>t.id===drag.current?{...t,column:colId}:t));drag.current=null;}}}
+              onDragStart={handleDragStart}
+              onDragOver={handleDragOver}
+              onDrop={handleDrop}
               onEdit={t=>setModal({mode:"edit",task:t})}
               onDelete={id=>setDelId(id)}
               onTogSub={togSub}
