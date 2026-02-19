@@ -1,0 +1,1191 @@
+{
+  "meta": {
+    "project": "dentdz",
+    "version": "1.0.0",
+    "lastUpdated": "2025-02-19",
+    "branches": [
+      "main",
+      "feat/appointment-workflow",
+      "feat/patient-management",
+      "feat/patient-portal",
+      "feat/permissions-roles",
+      "feat/calendar-scheduling",
+      "feat/notifications-sms",
+      "feat/procedures-stock",
+      "feat/lab-work",
+      "feat/prescriptions",
+      "feat/payments-invoices",
+      "feat/analytics-reports",
+      "feat/backup-security",
+      "feat/document-management",
+      "feat/pwa-mobile",
+      "feat/ux-ui",
+      "content/marketing",
+      "content/social-media"
+    ],
+    "categories": ["Dev", "Design/UX", "Content", "Marketing"],
+    "priorities": ["High", "Medium", "Low"],
+    "columns": ["backlog", "inprogress", "review", "done"],
+    "labels": [
+      "Appointment", "Patient", "Portal", "Auth", "Permissions",
+      "Calendar", "SMS", "Notifications", "PWA", "Stock",
+      "Lab", "Prescription", "PDF", "Payments", "Invoice",
+      "Analytics", "Reports", "Backup", "Security", "Documents",
+      "Mobile", "UX", "UI", "API", "DB", "Workflow",
+      "Marketing", "Social", "Video", "Multilang"
+    ]
+  },
+  "tasks": [
+
+    {
+      "id": "apt-001",
+      "title": "Decouple appointments from treatments on booking",
+      "desc": "Redesign booking flow so receptionists can create appointments without linking a treatment. Treatment association becomes optional and can be added later by a doctor.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/appointment-workflow",
+      "labels": ["Appointment", "Workflow", "DB"],
+      "subtasks": [
+        { "id": "apt-001-s1", "title": "Update DB schema — make treatment FK nullable on appointments", "done": false },
+        { "id": "apt-001-s2", "title": "Update appointment creation API endpoint", "done": false },
+        { "id": "apt-001-s3", "title": "Update frontend booking form to remove required treatment field", "done": false },
+        { "id": "apt-001-s4", "title": "Add 'Link Treatment' action on appointment detail page", "done": false }
+      ]
+    },
+    {
+      "id": "apt-002",
+      "title": "Receptionist quick-book appointment UI",
+      "desc": "Simple, fast booking form for receptionists: patient search, date/time picker, doctor selection, optional notes. No treatment required.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/appointment-workflow",
+      "labels": ["Appointment", "UI", "UX"],
+      "subtasks": [
+        { "id": "apt-002-s1", "title": "Wireframe quick-book modal", "done": false },
+        { "id": "apt-002-s2", "title": "Design patient search autocomplete component", "done": false },
+        { "id": "apt-002-s3", "title": "Design time slot picker", "done": false }
+      ]
+    },
+    {
+      "id": "apt-003",
+      "title": "Doctor treatment linking on appointment detail",
+      "desc": "Allow doctors to open an existing appointment and associate one or more treatments. Save partial or full treatment details at any time.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/appointment-workflow",
+      "labels": ["Appointment", "Workflow", "API"],
+      "subtasks": [
+        { "id": "apt-003-s1", "title": "Build treatment selector on appointment detail page", "done": false },
+        { "id": "apt-003-s2", "title": "API endpoint: PATCH /appointments/:id/treatments", "done": false },
+        { "id": "apt-003-s3", "title": "Show treatment badge on appointment card when linked", "done": false }
+      ]
+    },
+
+    {
+      "id": "pat-001",
+      "title": "Complete patient profile — personal & health data",
+      "desc": "Full patient profile: name, DOB, gender, phone, email, address, allergies, current medications, chronic conditions, blood type, emergency contact.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-management",
+      "labels": ["Patient", "DB", "API"],
+      "subtasks": [
+        { "id": "pat-001-s1", "title": "DB schema: patients, health_history, medications, allergies tables", "done": false },
+        { "id": "pat-001-s2", "title": "CRUD API for patient profiles", "done": false },
+        { "id": "pat-001-s3", "title": "Patient profile form with validation", "done": false },
+        { "id": "pat-001-s4", "title": "Medical history section with add/edit/delete entries", "done": false }
+      ]
+    },
+    {
+      "id": "pat-002",
+      "title": "Patient summary dashboard",
+      "desc": "At-a-glance dashboard per patient: recent appointments, active treatments, outstanding balance, prescriptions, lab results, uploaded documents.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-management",
+      "labels": ["Patient", "UI", "UX"],
+      "subtasks": [
+        { "id": "pat-002-s1", "title": "Design patient summary card layout", "done": false },
+        { "id": "pat-002-s2", "title": "Recent activity timeline component", "done": false },
+        { "id": "pat-002-s3", "title": "Quick stats row: appointments, balance, prescriptions", "done": false }
+      ]
+    },
+    {
+      "id": "pat-003",
+      "title": "Patient timeline — simplified navigation",
+      "desc": "Chronological timeline of all interactions: appointments, treatments, payments, documents, lab results. Filterable by type and date range.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-management",
+      "labels": ["Patient", "UI", "Workflow"],
+      "subtasks": [
+        { "id": "pat-003-s1", "title": "Timeline data aggregation API", "done": false },
+        { "id": "pat-003-s2", "title": "Timeline UI component with filter tabs", "done": false },
+        { "id": "pat-003-s3", "title": "Collapse/expand entries by month", "done": false }
+      ]
+    },
+
+    {
+      "id": "portal-001",
+      "title": "Patient portal — optional account creation",
+      "desc": "Patients can create an account via email or phone. Clinic can also generate a URL-based access link with no account needed.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-portal",
+      "labels": ["Portal", "Auth", "API"],
+      "subtasks": [
+        { "id": "portal-001-s1", "title": "Patient auth: register/login with email+phone", "done": false },
+        { "id": "portal-001-s2", "title": "Generate secure URL token for link-based access", "done": false },
+        { "id": "portal-001-s3", "title": "Portal session management and expiry", "done": false }
+      ]
+    },
+    {
+      "id": "portal-002",
+      "title": "Patient portal — view appointments & history",
+      "desc": "Patients can see upcoming and past appointments, treatment summaries, and visit notes shared by the clinic.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-portal",
+      "labels": ["Portal", "Appointment", "Patient"],
+      "subtasks": [
+        { "id": "portal-002-s1", "title": "Portal appointments list page", "done": false },
+        { "id": "portal-002-s2", "title": "Appointment detail view for patients", "done": false },
+        { "id": "portal-002-s3", "title": "Treatment summary read-only view", "done": false }
+      ]
+    },
+    {
+      "id": "portal-003",
+      "title": "Patient portal — reschedule & cancel (clinic-controlled)",
+      "desc": "If clinic enables it, patients can request to reschedule or cancel an appointment. Clinic receives notification and confirms.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-portal",
+      "labels": ["Portal", "Appointment", "Notifications"],
+      "subtasks": [
+        { "id": "portal-003-s1", "title": "Clinic setting: enable/disable patient rescheduling", "done": false },
+        { "id": "portal-003-s2", "title": "Patient reschedule request flow", "done": false },
+        { "id": "portal-003-s3", "title": "Staff notification on reschedule request", "done": false },
+        { "id": "portal-003-s4", "title": "Confirm/reject workflow for clinic staff", "done": false }
+      ]
+    },
+    {
+      "id": "portal-004",
+      "title": "Patient portal — prescriptions, documents, lab results",
+      "desc": "Patients can access their prescriptions, uploaded documents, and lab results shared by the clinic. Download and print available.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-portal",
+      "labels": ["Portal", "Prescription", "Lab", "Documents"],
+      "subtasks": [
+        { "id": "portal-004-s1", "title": "Prescriptions tab in portal", "done": false },
+        { "id": "portal-004-s2", "title": "Documents tab: filtered view of shared docs", "done": false },
+        { "id": "portal-004-s3", "title": "Lab results tab with status and file download", "done": false }
+      ]
+    },
+    {
+      "id": "portal-005",
+      "title": "Patient portal — UX design",
+      "desc": "Clean, mobile-first portal UI. Simple navigation: appointments, documents, prescriptions, lab results. Minimal and non-clinical feel.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/patient-portal",
+      "labels": ["Portal", "UX", "UI", "Mobile"],
+      "subtasks": [
+        { "id": "portal-005-s1", "title": "Portal wireframes (mobile + desktop)", "done": false },
+        { "id": "portal-005-s2", "title": "Design system for patient-facing UI", "done": false },
+        { "id": "portal-005-s3", "title": "Responsive implementation", "done": false }
+      ]
+    },
+
+    {
+      "id": "perm-001",
+      "title": "Custom permissions system — replace rigid roles",
+      "desc": "Clinic owner can define any role (receptionist, assistant, doctor, accountant) and assign granular permissions per feature area.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/permissions-roles",
+      "labels": ["Permissions", "Auth", "Security", "DB"],
+      "subtasks": [
+        { "id": "perm-001-s1", "title": "DB schema: roles, permissions, role_permissions tables", "done": false },
+        { "id": "perm-001-s2", "title": "Permission enum: define all granular actions", "done": false },
+        { "id": "perm-001-s3", "title": "Middleware: enforce permission checks on all API routes", "done": false },
+        { "id": "perm-001-s4", "title": "Owner role management UI: create/edit roles", "done": false },
+        { "id": "perm-001-s5", "title": "Assign permissions per role with toggle UI", "done": false },
+        { "id": "perm-001-s6", "title": "Assign role to staff members", "done": false }
+      ]
+    },
+    {
+      "id": "perm-002",
+      "title": "Permissions UX — role management interface",
+      "desc": "Clean permissions matrix UI: rows = permissions, columns = roles. Toggle access. Preview what each role can/can't do.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/permissions-roles",
+      "labels": ["Permissions", "UI", "UX"],
+      "subtasks": [
+        { "id": "perm-002-s1", "title": "Permissions matrix grid design", "done": false },
+        { "id": "perm-002-s2", "title": "Role preview panel", "done": false },
+        { "id": "perm-002-s3", "title": "Mobile-friendly permissions editor", "done": false }
+      ]
+    },
+
+    {
+      "id": "cal-001",
+      "title": "Visual calendar — day, week, month views",
+      "desc": "Full calendar with day/week/month views. Events represent appointments. Color-coded by treatment type, urgency, or lab work.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/calendar-scheduling",
+      "labels": ["Calendar", "Appointment", "UI"],
+      "subtasks": [
+        { "id": "cal-001-s1", "title": "Integrate calendar library (FullCalendar or custom)", "done": false },
+        { "id": "cal-001-s2", "title": "Day view with hourly slots and doctor columns", "done": false },
+        { "id": "cal-001-s3", "title": "Week view with multi-doctor support", "done": false },
+        { "id": "cal-001-s4", "title": "Month view with appointment count per day", "done": false },
+        { "id": "cal-001-s5", "title": "Color-coding logic per appointment type", "done": false }
+      ]
+    },
+    {
+      "id": "cal-002",
+      "title": "Drag-and-drop appointment rescheduling on calendar",
+      "desc": "Staff can drag an appointment block to a new time slot or date. Confirmation dialog before saving. Patient notification optional.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/calendar-scheduling",
+      "labels": ["Calendar", "Appointment", "Workflow"],
+      "subtasks": [
+        { "id": "cal-002-s1", "title": "Enable drag-and-drop on calendar events", "done": false },
+        { "id": "cal-002-s2", "title": "Conflict detection on drop (doctor availability)", "done": false },
+        { "id": "cal-002-s3", "title": "Confirm reschedule dialog with summary", "done": false },
+        { "id": "cal-002-s4", "title": "Trigger optional SMS/notification on reschedule", "done": false }
+      ]
+    },
+    {
+      "id": "cal-003",
+      "title": "Waiting room / real-time queue system",
+      "desc": "Live queue view for staff: patients checked-in, waiting, in-treatment, done. Status updates in real time. Doctor can see who's next.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/calendar-scheduling",
+      "labels": ["Calendar", "Workflow", "Notifications"],
+      "subtasks": [
+        { "id": "cal-003-s1", "title": "Queue status enum: waiting, called, in-treatment, done", "done": false },
+        { "id": "cal-003-s2", "title": "Real-time updates via WebSocket or polling", "done": false },
+        { "id": "cal-003-s3", "title": "Waiting room UI for reception desk", "done": false },
+        { "id": "cal-003-s4", "title": "Doctor queue panel: next patient card", "done": false }
+      ]
+    },
+    {
+      "id": "cal-004",
+      "title": "Calendar UX design — scheduling interface",
+      "desc": "Design the calendar views, appointment blocks, and drag interactions. Clear visual hierarchy for doctor, time, and treatment type.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/calendar-scheduling",
+      "labels": ["Calendar", "UI", "UX"],
+      "subtasks": [
+        { "id": "cal-004-s1", "title": "Calendar views wireframes (day/week/month)", "done": false },
+        { "id": "cal-004-s2", "title": "Appointment block design with color system", "done": false },
+        { "id": "cal-004-s3", "title": "Waiting room queue UI design", "done": false }
+      ]
+    },
+
+    {
+      "id": "sms-001",
+      "title": "SMS appointment reminder integration",
+      "desc": "Automated SMS sent 24h and 2h before appointment. Configurable timing and message templates per clinic. Integrate with SMS provider (e.g. Twilio or local DZ provider).",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/notifications-sms",
+      "labels": ["SMS", "Notifications", "API"],
+      "subtasks": [
+        { "id": "sms-001-s1", "title": "Choose and integrate SMS provider", "done": false },
+        { "id": "sms-001-s2", "title": "SMS scheduler: cron job for upcoming appointments", "done": false },
+        { "id": "sms-001-s3", "title": "Configurable reminder timing in clinic settings", "done": false },
+        { "id": "sms-001-s4", "title": "SMS delivery status tracking and logs", "done": false }
+      ]
+    },
+    {
+      "id": "sms-002",
+      "title": "SMS template management",
+      "desc": "Clinic can create and edit SMS templates with variables: {patient_name}, {date}, {time}, {doctor}, {clinic_name}. Preview before saving.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/notifications-sms",
+      "labels": ["SMS", "Workflow"],
+      "subtasks": [
+        { "id": "sms-002-s1", "title": "Template editor with variable insertion", "done": false },
+        { "id": "sms-002-s2", "title": "Template preview with sample data", "done": false },
+        { "id": "sms-002-s3", "title": "Assign templates to reminder triggers", "done": false }
+      ]
+    },
+    {
+      "id": "sms-003",
+      "title": "PWA push notifications for patients",
+      "desc": "Browser push notifications for patients: appointment reminders, queue updates, cancellations. Works after permission grant on any device.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/notifications-sms",
+      "labels": ["PWA", "Notifications", "Mobile"],
+      "subtasks": [
+        { "id": "sms-003-s1", "title": "Service worker setup for push notifications", "done": false },
+        { "id": "sms-003-s2", "title": "Push subscription management API", "done": false },
+        { "id": "sms-003-s3", "title": "Notification triggers: reminder, queue change, cancel", "done": false }
+      ]
+    },
+    {
+      "id": "sms-004",
+      "title": "Internal staff notification system",
+      "desc": "In-app notifications for clinic staff: new appointment, patient arrival, lab result ready, low stock alert. Notification center with read/unread state.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/notifications-sms",
+      "labels": ["Notifications", "Workflow"],
+      "subtasks": [
+        { "id": "sms-004-s1", "title": "Notifications DB table and API", "done": false },
+        { "id": "sms-004-s2", "title": "Notification center UI (bell icon + dropdown)", "done": false },
+        { "id": "sms-004-s3", "title": "Real-time delivery via WebSocket", "done": false }
+      ]
+    },
+    {
+      "id": "sms-005",
+      "title": "SMS copy for all treatment types",
+      "desc": "Write 15+ SMS templates: check-up reminder, orthodontics, surgery, follow-up, cancellation, rescheduling. In French and Arabic.",
+      "category": "Content",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/notifications-sms",
+      "labels": ["SMS", "Multilang"],
+      "subtasks": [
+        { "id": "sms-005-s1", "title": "French SMS templates (all types)", "done": false },
+        { "id": "sms-005-s2", "title": "Arabic SMS templates (all types)", "done": false },
+        { "id": "sms-005-s3", "title": "Review and tone consistency check", "done": false }
+      ]
+    },
+
+    {
+      "id": "stock-001",
+      "title": "Procedure catalog with CRUD",
+      "desc": "Manage all dental procedures: name, category, default price, linked stock items, duration. Searchable and filterable list.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/procedures-stock",
+      "labels": ["Stock", "Workflow", "DB"],
+      "subtasks": [
+        { "id": "stock-001-s1", "title": "DB schema: procedures, procedure_stock_items", "done": false },
+        { "id": "stock-001-s2", "title": "CRUD API for procedures", "done": false },
+        { "id": "stock-001-s3", "title": "Procedure management UI", "done": false },
+        { "id": "stock-001-s4", "title": "Link stock items to procedures", "done": false }
+      ]
+    },
+    {
+      "id": "stock-002",
+      "title": "Stock inventory management",
+      "desc": "Full inventory: item name, category, quantity, unit, supplier, reorder level. Manual add/edit/delete. Stock movement history log.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/procedures-stock",
+      "labels": ["Stock", "DB", "API"],
+      "subtasks": [
+        { "id": "stock-002-s1", "title": "DB schema: inventory_items, stock_movements, suppliers", "done": false },
+        { "id": "stock-002-s2", "title": "CRUD API for inventory", "done": false },
+        { "id": "stock-002-s3", "title": "Stock inventory list UI with search/filter", "done": false },
+        { "id": "stock-002-s4", "title": "Stock history log view per item", "done": false }
+      ]
+    },
+    {
+      "id": "stock-003",
+      "title": "Auto-deduct stock when procedure is performed",
+      "desc": "When a procedure is marked as done on an appointment, automatically deduct linked stock items from inventory. Log deduction with timestamp and patient ref.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/procedures-stock",
+      "labels": ["Stock", "Workflow", "API"],
+      "subtasks": [
+        { "id": "stock-003-s1", "title": "Deduction trigger on procedure completion", "done": false },
+        { "id": "stock-003-s2", "title": "Stock deduction API with rollback on error", "done": false },
+        { "id": "stock-003-s3", "title": "Deduction log entry with audit trail", "done": false }
+      ]
+    },
+    {
+      "id": "stock-004",
+      "title": "Low-stock alerts and supplier tracking",
+      "desc": "Alert staff when any item falls below reorder level. Supplier contact info stored per item. Generate reorder list PDF.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/procedures-stock",
+      "labels": ["Stock", "Notifications", "PDF"],
+      "subtasks": [
+        { "id": "stock-004-s1", "title": "Reorder level threshold check job", "done": false },
+        { "id": "stock-004-s2", "title": "Low-stock notification to staff", "done": false },
+        { "id": "stock-004-s3", "title": "Supplier management: add/edit/link to items", "done": false },
+        { "id": "stock-004-s4", "title": "Export reorder list as PDF", "done": false }
+      ]
+    },
+
+    {
+      "id": "lab-001",
+      "title": "Lab work request management",
+      "desc": "Create lab requests linked to patients: lab type, submission date, expected return date, status (pending/sent/received). Track from doctor or reception.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/lab-work",
+      "labels": ["Lab", "Workflow", "DB"],
+      "subtasks": [
+        { "id": "lab-001-s1", "title": "DB schema: lab_requests, lab_results", "done": false },
+        { "id": "lab-001-s2", "title": "CRUD API for lab requests", "done": false },
+        { "id": "lab-001-s3", "title": "Lab request list UI with status filters", "done": false },
+        { "id": "lab-001-s4", "title": "Status update flow: pending → sent → received", "done": false }
+      ]
+    },
+    {
+      "id": "lab-002",
+      "title": "Lab result upload and linking",
+      "desc": "Upload lab result files (PDF, image) linked to a patient and request. Viewable from patient profile and doctor dashboard.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/lab-work",
+      "labels": ["Lab", "Documents", "API"],
+      "subtasks": [
+        { "id": "lab-002-s1", "title": "File upload API for lab results", "done": false },
+        { "id": "lab-002-s2", "title": "Link uploaded file to lab request", "done": false },
+        { "id": "lab-002-s3", "title": "Notify doctor when result is uploaded", "done": false }
+      ]
+    },
+    {
+      "id": "lab-003",
+      "title": "Lab work dashboard view",
+      "desc": "Dashboard widget for doctors and receptionists: pending lab work, overdue requests, recently received results.",
+      "category": "Design/UX",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/lab-work",
+      "labels": ["Lab", "UI", "Analytics"],
+      "subtasks": [
+        { "id": "lab-003-s1", "title": "Lab work status widget design", "done": false },
+        { "id": "lab-003-s2", "title": "Overdue lab request highlight", "done": false }
+      ]
+    },
+    {
+      "id": "lab-004",
+      "title": "Lab cost tracking",
+      "desc": "Track cost per lab request. Link to patient account for billing. Summary of monthly lab expenses.",
+      "category": "Dev",
+      "priority": "Low",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/lab-work",
+      "labels": ["Lab", "Payments", "Analytics"],
+      "subtasks": [
+        { "id": "lab-004-s1", "title": "Add cost field to lab request", "done": false },
+        { "id": "lab-004-s2", "title": "Lab cost summary in reports", "done": false }
+      ]
+    },
+
+    {
+      "id": "rx-001",
+      "title": "Prescription creation with reusable templates",
+      "desc": "Doctors can write prescriptions: medications, dosage, duration, instructions. Save as template for common treatments. Link to patient and appointment.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/prescriptions",
+      "labels": ["Prescription", "Workflow", "DB"],
+      "subtasks": [
+        { "id": "rx-001-s1", "title": "DB schema: prescriptions, medications, templates", "done": false },
+        { "id": "rx-001-s2", "title": "CRUD API for prescriptions", "done": false },
+        { "id": "rx-001-s3", "title": "Prescription editor UI with medication search", "done": false },
+        { "id": "rx-001-s4", "title": "Save-as-template functionality", "done": false },
+        { "id": "rx-001-s5", "title": "Load template into new prescription", "done": false }
+      ]
+    },
+    {
+      "id": "rx-002",
+      "title": "Prescription PDF export with clinic branding",
+      "desc": "Generate a branded PDF prescription with clinic logo, doctor signature placeholder, patient info, and medication list. Printable and shareable.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/prescriptions",
+      "labels": ["Prescription", "PDF"],
+      "subtasks": [
+        { "id": "rx-002-s1", "title": "PDF generation library integration", "done": false },
+        { "id": "rx-002-s2", "title": "Prescription PDF template design", "done": false },
+        { "id": "rx-002-s3", "title": "Clinic logo and branding injection", "done": false },
+        { "id": "rx-002-s4", "title": "Print and download actions", "done": false }
+      ]
+    },
+    {
+      "id": "rx-003",
+      "title": "Prescription UI — doctor prescription writer",
+      "desc": "Fast prescription UI: autocomplete medication names, dosage presets, clear layout. Optimised for speed during patient visit.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/prescriptions",
+      "labels": ["Prescription", "UI", "UX"],
+      "subtasks": [
+        { "id": "rx-003-s1", "title": "Prescription form wireframe", "done": false },
+        { "id": "rx-003-s2", "title": "Medication autocomplete component", "done": false },
+        { "id": "rx-003-s3", "title": "Template picker design", "done": false }
+      ]
+    },
+
+    {
+      "id": "pay-001",
+      "title": "Payment management — patient invoicing",
+      "desc": "Create invoices linked to treatments or procedures. Track paid/unpaid/partial. Record payments with method (cash, card, transfer). Outstanding balance calculation.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/payments-invoices",
+      "labels": ["Payments", "Invoice", "DB"],
+      "subtasks": [
+        { "id": "pay-001-s1", "title": "DB schema: invoices, payments, invoice_items", "done": false },
+        { "id": "pay-001-s2", "title": "CRUD API for invoices and payments", "done": false },
+        { "id": "pay-001-s3", "title": "Invoice creation UI with line items", "done": false },
+        { "id": "pay-001-s4", "title": "Record payment modal (amount, method, date)", "done": false },
+        { "id": "pay-001-s5", "title": "Outstanding balance display on patient profile", "done": false }
+      ]
+    },
+    {
+      "id": "pay-002",
+      "title": "Invoice PDF export with clinic branding",
+      "desc": "Generate branded invoice PDFs: clinic logo, patient info, itemised treatments, total, payment status, date. Download and print.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/payments-invoices",
+      "labels": ["Invoice", "PDF"],
+      "subtasks": [
+        { "id": "pay-002-s1", "title": "Invoice PDF template design", "done": false },
+        { "id": "pay-002-s2", "title": "PDF generation API for invoices", "done": false },
+        { "id": "pay-002-s3", "title": "Download/print action on invoice detail", "done": false }
+      ]
+    },
+    {
+      "id": "pay-003",
+      "title": "Clinic expenses tracking",
+      "desc": "Log clinic expenses: category (rent, salaries, supplies, lab, utilities), amount, date, notes. Monthly expense summary.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/payments-invoices",
+      "labels": ["Payments", "Analytics"],
+      "subtasks": [
+        { "id": "pay-003-s1", "title": "DB schema: expenses table", "done": false },
+        { "id": "pay-003-s2", "title": "Expense CRUD API", "done": false },
+        { "id": "pay-003-s3", "title": "Expense log UI", "done": false }
+      ]
+    },
+    {
+      "id": "pay-004",
+      "title": "Payments UI — invoices and receipts design",
+      "desc": "Clean payments section UI: invoice list, create invoice, record payment, payment history per patient. Urgency indicator for overdue invoices.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/payments-invoices",
+      "labels": ["Payments", "Invoice", "UI"],
+      "subtasks": [
+        { "id": "pay-004-s1", "title": "Invoice list page wireframe", "done": false },
+        { "id": "pay-004-s2", "title": "Invoice detail and payment panel design", "done": false },
+        { "id": "pay-004-s3", "title": "Overdue invoice highlight system", "done": false }
+      ]
+    },
+
+    {
+      "id": "ana-001",
+      "title": "Analytics dashboard — core 10 charts",
+      "desc": "Essential analytics: daily/weekly/monthly appointments, revenue, new vs returning patients, treatment distribution, payment collection rate, no-show rate.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/analytics-reports",
+      "labels": ["Analytics", "UI", "API"],
+      "subtasks": [
+        { "id": "ana-001-s1", "title": "Analytics data aggregation API endpoints", "done": false },
+        { "id": "ana-001-s2", "title": "Chart library integration (Recharts or Chart.js)", "done": false },
+        { "id": "ana-001-s3", "title": "Revenue chart (daily/weekly/monthly toggle)", "done": false },
+        { "id": "ana-001-s4", "title": "Appointment volume chart", "done": false },
+        { "id": "ana-001-s5", "title": "Treatment distribution pie/donut chart", "done": false },
+        { "id": "ana-001-s6", "title": "Patient stats: new vs returning", "done": false },
+        { "id": "ana-001-s7", "title": "Payment collection rate gauge", "done": false },
+        { "id": "ana-001-s8", "title": "No-show/cancellation rate chart", "done": false }
+      ]
+    },
+    {
+      "id": "ana-002",
+      "title": "Expanded analytics — 50+ graphs",
+      "desc": "Full analytics suite: stock usage trends, lab work stats, comparative period analysis, doctor performance, peak hours, expense breakdown, patient retention.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/analytics-reports",
+      "labels": ["Analytics", "Reports"],
+      "subtasks": [
+        { "id": "ana-002-s1", "title": "Stock usage over time chart", "done": false },
+        { "id": "ana-002-s2", "title": "Lab work volume and cost chart", "done": false },
+        { "id": "ana-002-s3", "title": "Period comparison (this month vs last)", "done": false },
+        { "id": "ana-002-s4", "title": "Doctor performance KPIs", "done": false },
+        { "id": "ana-002-s5", "title": "Peak hours heatmap", "done": false },
+        { "id": "ana-002-s6", "title": "Expense breakdown chart", "done": false },
+        { "id": "ana-002-s7", "title": "Patient retention rate over time", "done": false }
+      ]
+    },
+    {
+      "id": "ana-003",
+      "title": "PDF report generation — financial and operational",
+      "desc": "Generate and export PDF reports: monthly financial summary, appointment report, stock report, patient statistics. Clinic branded with logo.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/analytics-reports",
+      "labels": ["Reports", "PDF", "Analytics"],
+      "subtasks": [
+        { "id": "ana-003-s1", "title": "Report template engine setup", "done": false },
+        { "id": "ana-003-s2", "title": "Financial report PDF template", "done": false },
+        { "id": "ana-003-s3", "title": "Appointment report PDF template", "done": false },
+        { "id": "ana-003-s4", "title": "Report scheduler: auto-generate monthly", "done": false }
+      ]
+    },
+    {
+      "id": "ana-004",
+      "title": "Audit logs — all staff actions tracked",
+      "desc": "Log every create, update, delete action with: who, what, when, before/after values. Searchable and filterable audit log viewer for clinic owner.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/analytics-reports",
+      "labels": ["Security", "Backup", "DB"],
+      "subtasks": [
+        { "id": "ana-004-s1", "title": "Audit log DB schema and logging middleware", "done": false },
+        { "id": "ana-004-s2", "title": "Audit log API with search/filter", "done": false },
+        { "id": "ana-004-s3", "title": "Audit log viewer UI", "done": false }
+      ]
+    },
+
+    {
+      "id": "bak-001",
+      "title": "Automated and manual backup system",
+      "desc": "Schedule automatic daily/weekly database backups. Allow manual backup trigger from settings. Store backups securely with retention policy.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/backup-security",
+      "labels": ["Backup", "Security", "DB"],
+      "subtasks": [
+        { "id": "bak-001-s1", "title": "Backup cron job setup (daily, weekly)", "done": false },
+        { "id": "bak-001-s2", "title": "Backup storage and retention management", "done": false },
+        { "id": "bak-001-s3", "title": "Manual backup trigger from admin settings", "done": false },
+        { "id": "bak-001-s4", "title": "Backup status and history log in UI", "done": false }
+      ]
+    },
+    {
+      "id": "bak-002",
+      "title": "Data restore from backup",
+      "desc": "Allow clinic admin to restore from a specific backup point. Restore confirmation dialog with impact warning. Restore log entry.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/backup-security",
+      "labels": ["Backup", "Security"],
+      "subtasks": [
+        { "id": "bak-002-s1", "title": "Restore API endpoint with validation", "done": false },
+        { "id": "bak-002-s2", "title": "Restore confirmation and impact warning UI", "done": false }
+      ]
+    },
+
+    {
+      "id": "doc-001",
+      "title": "Centralized document storage",
+      "desc": "Upload and organize X-rays, lab results, treatment docs, prescriptions, consent forms per patient. Folder structure, tags, search and filter.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/document-management",
+      "labels": ["Documents", "API", "DB"],
+      "subtasks": [
+        { "id": "doc-001-s1", "title": "File storage backend (S3 or local)", "done": false },
+        { "id": "doc-001-s2", "title": "Document upload API with type validation", "done": false },
+        { "id": "doc-001-s3", "title": "Document metadata: type, date, linked patient, tags", "done": false },
+        { "id": "doc-001-s4", "title": "Document list with search, filter, folder view", "done": false }
+      ]
+    },
+    {
+      "id": "doc-002",
+      "title": "Staff document access with permissions",
+      "desc": "Staff can only access document types their role permits. Owner controls which roles can view/upload/delete X-rays, lab docs, financials, etc.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/document-management",
+      "labels": ["Documents", "Permissions", "Security"],
+      "subtasks": [
+        { "id": "doc-002-s1", "title": "Permission gates on document API routes", "done": false },
+        { "id": "doc-002-s2", "title": "Document type permission matrix in settings", "done": false }
+      ]
+    },
+    {
+      "id": "doc-003",
+      "title": "Document management UI design",
+      "desc": "Clean document library UI: grid/list view, folder navigation, upload zone, preview pane for images and PDFs. Fast and intuitive.",
+      "category": "Design/UX",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/document-management",
+      "labels": ["Documents", "UI", "UX"],
+      "subtasks": [
+        { "id": "doc-003-s1", "title": "Document library wireframes", "done": false },
+        { "id": "doc-003-s2", "title": "Preview pane for PDF/image files", "done": false },
+        { "id": "doc-003-s3", "title": "Upload drag-and-drop zone design", "done": false }
+      ]
+    },
+
+    {
+      "id": "pwa-001",
+      "title": "Progressive Web App (PWA) setup",
+      "desc": "Configure PWA manifest, service worker, and offline caching. App installable on desktop, tablet, and phone. App-like experience for staff and patients.",
+      "category": "Dev",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/pwa-mobile",
+      "labels": ["PWA", "Mobile"],
+      "subtasks": [
+        { "id": "pwa-001-s1", "title": "Web app manifest setup", "done": false },
+        { "id": "pwa-001-s2", "title": "Service worker with caching strategy", "done": false },
+        { "id": "pwa-001-s3", "title": "Offline fallback page", "done": false },
+        { "id": "pwa-001-s4", "title": "Install prompt for mobile users", "done": false }
+      ]
+    },
+    {
+      "id": "pwa-002",
+      "title": "Mobile-responsive UI — all core screens",
+      "desc": "Ensure all screens are fully responsive and touch-optimised: calendar, patient list, appointment booking, payments, documents.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/pwa-mobile",
+      "labels": ["Mobile", "UI", "UX"],
+      "subtasks": [
+        { "id": "pwa-002-s1", "title": "Mobile audit of all screens", "done": false },
+        { "id": "pwa-002-s2", "title": "Touch-optimised date/time pickers", "done": false },
+        { "id": "pwa-002-s3", "title": "Bottom navigation for mobile app shell", "done": false }
+      ]
+    },
+
+    {
+      "id": "ux-001",
+      "title": "Main dashboard redesign — key metrics at a glance",
+      "desc": "Clinic home dashboard: today's appointments, revenue, queue status, pending lab work, low stock alerts, recent activity. Role-adaptive content.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/ux-ui",
+      "labels": ["UI", "UX", "Analytics"],
+      "subtasks": [
+        { "id": "ux-001-s1", "title": "Dashboard widget layout design", "done": false },
+        { "id": "ux-001-s2", "title": "Role-based dashboard content logic", "done": false },
+        { "id": "ux-001-s3", "title": "Today's schedule widget", "done": false },
+        { "id": "ux-001-s4", "title": "Alerts panel: low stock, overdue lab, unpaid invoices", "done": false }
+      ]
+    },
+    {
+      "id": "ux-002",
+      "title": "Settings page — clinic configuration",
+      "desc": "Clinic settings: currency, timezone, clinic name/logo, portal permissions, SMS preferences, notification settings, backup schedule.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/ux-ui",
+      "labels": ["UI", "Workflow"],
+      "subtasks": [
+        { "id": "ux-002-s1", "title": "Settings schema and API", "done": false },
+        { "id": "ux-002-s2", "title": "General settings page UI", "done": false },
+        { "id": "ux-002-s3", "title": "Portal settings section", "done": false },
+        { "id": "ux-002-s4", "title": "Notification preferences section", "done": false }
+      ]
+    },
+    {
+      "id": "ux-003",
+      "title": "Multi-language support — FR, AR, EN",
+      "desc": "Full i18n for the application: French (primary), Arabic (RTL support), English. Language switcher in settings. All strings externalised.",
+      "category": "Dev",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/ux-ui",
+      "labels": ["Multilang", "UX"],
+      "subtasks": [
+        { "id": "ux-003-s1", "title": "i18n library integration (i18next)", "done": false },
+        { "id": "ux-003-s2", "title": "Extract all UI strings to translation files", "done": false },
+        { "id": "ux-003-s3", "title": "French translations", "done": false },
+        { "id": "ux-003-s4", "title": "Arabic translations + RTL layout", "done": false },
+        { "id": "ux-003-s5", "title": "Language switcher in settings", "done": false }
+      ]
+    },
+    {
+      "id": "ux-004",
+      "title": "Global design system and component library",
+      "desc": "Unified design system: typography scale, spacing, colours, buttons, forms, modals, tables, cards. Consistent across all pages.",
+      "category": "Design/UX",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/ux-ui",
+      "labels": ["UI", "UX"],
+      "subtasks": [
+        { "id": "ux-004-s1", "title": "Colour palette and typography system", "done": false },
+        { "id": "ux-004-s2", "title": "Core UI components: Button, Input, Modal, Table", "done": false },
+        { "id": "ux-004-s3", "title": "Form components with validation states", "done": false },
+        { "id": "ux-004-s4", "title": "Storybook or component documentation", "done": false }
+      ]
+    },
+
+    {
+      "id": "mkt-001",
+      "title": "Patient management demo reel — social media",
+      "desc": "Short-form video (30–60s) showing patient profile creation, appointment booking, treatment linking, and document access in one flow.",
+      "category": "Marketing",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/social-media",
+      "labels": ["Marketing", "Social", "Video"],
+      "subtasks": [
+        { "id": "mkt-001-s1", "title": "Script and storyboard for patient management reel", "done": false },
+        { "id": "mkt-001-s2", "title": "Screen recording with demo data", "done": false },
+        { "id": "mkt-001-s3", "title": "Video editing and captions (FR/AR)", "done": false }
+      ]
+    },
+    {
+      "id": "mkt-002",
+      "title": "Calendar scheduling demo reel",
+      "desc": "Reel showing day/week/month calendar views, drag-and-drop rescheduling, and waiting room queue in real time.",
+      "category": "Marketing",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/social-media",
+      "labels": ["Marketing", "Social", "Video"],
+      "subtasks": [
+        { "id": "mkt-002-s1", "title": "Calendar feature script", "done": false },
+        { "id": "mkt-002-s2", "title": "Screen recording of calendar interactions", "done": false },
+        { "id": "mkt-002-s3", "title": "Edit and publish", "done": false }
+      ]
+    },
+    {
+      "id": "mkt-003",
+      "title": "Cloud benefits post — access anywhere, never lose data",
+      "desc": "Educational post/reel: clinic data in the cloud, accessible on any device, automatic backups, no data loss. Targeted at clinic owners.",
+      "category": "Marketing",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/social-media",
+      "labels": ["Marketing", "Social"],
+      "subtasks": [
+        { "id": "mkt-003-s1", "title": "Copywriting for cloud benefits post (FR)", "done": false },
+        { "id": "mkt-003-s2", "title": "Visual design for post carousel", "done": false },
+        { "id": "mkt-003-s3", "title": "Arabic version of the post", "done": false }
+      ]
+    },
+    {
+      "id": "mkt-004",
+      "title": "Patient portal demo reel",
+      "desc": "Show patients how they can access their appointments, documents, and prescriptions via the portal. Emphasise ease and no app download needed.",
+      "category": "Marketing",
+      "priority": "High",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/social-media",
+      "labels": ["Marketing", "Social", "Video", "Portal"],
+      "subtasks": [
+        { "id": "mkt-004-s1", "title": "Patient portal demo script", "done": false },
+        { "id": "mkt-004-s2", "title": "Screen record portal flow", "done": false },
+        { "id": "mkt-004-s3", "title": "Edit reel with FR voiceover or captions", "done": false }
+      ]
+    },
+    {
+      "id": "mkt-005",
+      "title": "Ramadan special campaign — scheduling content",
+      "desc": "Targeted social media posts for Ramadan: flexible scheduling, adjusted hours, reminder messages. Culturally relevant design and copy.",
+      "category": "Marketing",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/social-media",
+      "labels": ["Marketing", "Social"],
+      "subtasks": [
+        { "id": "mkt-005-s1", "title": "Ramadan campaign concept and copy (AR/FR)", "done": false },
+        { "id": "mkt-005-s2", "title": "3 posts/stories design", "done": false }
+      ]
+    },
+    {
+      "id": "mkt-006",
+      "title": "Q2 social media content calendar",
+      "desc": "Plan 3 posts/week across Instagram and Facebook for April–June: feature highlights, tips, clinic culture, patient stories (consented). Mix of reels and carousels.",
+      "category": "Marketing",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/social-media",
+      "labels": ["Marketing", "Social"],
+      "subtasks": [
+        { "id": "mkt-006-s1", "title": "April content calendar", "done": false },
+        { "id": "mkt-006-s2", "title": "May content calendar", "done": false },
+        { "id": "mkt-006-s3", "title": "June content calendar", "done": false }
+      ]
+    },
+
+    {
+      "id": "cont-001",
+      "title": "Help centre articles for patient portal",
+      "desc": "10 FAQ articles covering: how to log in, view appointments, access prescriptions, download documents, update personal info, contact clinic.",
+      "category": "Content",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/marketing",
+      "labels": ["Portal"],
+      "subtasks": [
+        { "id": "cont-001-s1", "title": "Article: How to access the patient portal", "done": false },
+        { "id": "cont-001-s2", "title": "Article: Viewing and managing appointments", "done": false },
+        { "id": "cont-001-s3", "title": "Article: Accessing prescriptions and documents", "done": false },
+        { "id": "cont-001-s4", "title": "Article: Contacting your clinic", "done": false },
+        { "id": "cont-001-s5", "title": "6 remaining FAQ articles", "done": false }
+      ]
+    },
+    {
+      "id": "cont-002",
+      "title": "Treatment catalogue descriptions",
+      "desc": "Professional descriptions for 20+ dental treatments: consultation, scaling, filling, extraction, root canal, orthodontics, implants, whitening, etc.",
+      "category": "Content",
+      "priority": "Low",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/marketing",
+      "labels": ["Portal"],
+      "subtasks": [
+        { "id": "cont-002-s1", "title": "Consultation and check-up descriptions", "done": false },
+        { "id": "cont-002-s2", "title": "Surgical treatments descriptions", "done": false },
+        { "id": "cont-002-s3", "title": "Orthodontics and cosmetic treatments", "done": false }
+      ]
+    },
+    {
+      "id": "cont-003",
+      "title": "Onboarding guide for clinic admins",
+      "desc": "Step-by-step written guide for new clinic owners: initial setup, adding staff, configuring permissions, first appointment, billing setup.",
+      "category": "Content",
+      "priority": "Medium",
+      "status": "Backlog",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "content/marketing",
+      "labels": [],
+      "subtasks": [
+        { "id": "cont-003-s1", "title": "Onboarding guide outline", "done": false },
+        { "id": "cont-003-s2", "title": "Step-by-step written guide (FR)", "done": false },
+        { "id": "cont-003-s3", "title": "Screenshots and annotations", "done": false }
+      ]
+    }
+
+  ]
+}
