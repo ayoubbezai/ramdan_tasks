@@ -112,16 +112,16 @@ export default function StatsPage() {
   const overdueTasks = tasks.filter(t=>t.due && t.column!=="done" && new Date(t.due)<now);
 
   // Label usage
-  const labelCount = {};
+  const labelCount: Record<string, number> = {};
   tasks.forEach(t=>{
     (t.labels||[]).forEach(l=>{
       labelCount[l] = (labelCount[l]||0) + 1;
     });
   });
   const topLabels = Object.entries(labelCount)
-    .sort((a,b)=>b[1]-a[1])
+    .sort((a,b)=>(b[1] as number)-(a[1] as number))
     .slice(0,10)
-    .map(([label,count])=>({label,count}));
+    .map(([label,count])=>({label,count: count as number}));
 
   return (
     <div style={{minHeight:"100vh",background:"#050a10",fontFamily:"'DM Sans','Segoe UI',sans-serif",color:"#e2e8f0"}}>

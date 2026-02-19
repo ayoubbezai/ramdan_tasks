@@ -76,44 +76,6 @@
   },
   "tasks": [
     {
-      "id": "apt-001",
-      "title": "Decouple appointments from treatments on booking",
-      "desc": "Redesign booking flow so receptionists can create appointments without linking a treatment. Treatment association becomes optional and can be added later by a doctor.",
-      "category": "Dev",
-      "priority": "High",
-      "column": "backlog",
-      "due": "",
-      "assignee": "",
-      "branch": "feat/appointment-workflow",
-      "labels": [
-        "Appointment",
-        "Workflow",
-        "DB"
-      ],
-      "subtasks": [
-        {
-          "id": "apt-001-s1",
-          "title": "Update DB schema — make treatment FK nullable on appointments",
-          "done": false
-        },
-        {
-          "id": "apt-001-s2",
-          "title": "Update appointment creation API endpoint",
-          "done": false
-        },
-        {
-          "id": "apt-001-s3",
-          "title": "Update frontend booking form to remove required treatment field",
-          "done": false
-        },
-        {
-          "id": "apt-001-s4",
-          "title": "Add 'Link Treatment' action on appointment detail page",
-          "done": false
-        }
-      ]
-    },
-    {
       "id": "apt-002",
       "title": "Receptionist quick-book appointment UI",
       "desc": "Simple, fast booking form for receptionists: patient search, date/time picker, doctor selection, optional notes. No treatment required.",
@@ -175,6 +137,44 @@
         {
           "id": "apt-003-s3",
           "title": "Show treatment badge on appointment card when linked",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "apt-001",
+      "title": "Decouple appointments from treatments on booking",
+      "desc": "Redesign booking flow so receptionists can create appointments without linking a treatment. Treatment association becomes optional and can be added later by a doctor.",
+      "category": "Dev",
+      "priority": "High",
+      "column": "backlog",
+      "due": "",
+      "assignee": "",
+      "branch": "feat/appointment-workflow",
+      "labels": [
+        "Appointment",
+        "Workflow",
+        "DB"
+      ],
+      "subtasks": [
+        {
+          "id": "apt-001-s1",
+          "title": "Update DB schema — make treatment FK nullable on appointments",
+          "done": false
+        },
+        {
+          "id": "apt-001-s2",
+          "title": "Update appointment creation API endpoint",
+          "done": false
+        },
+        {
+          "id": "apt-001-s3",
+          "title": "Update frontend booking form to remove required treatment field",
+          "done": false
+        },
+        {
+          "id": "apt-001-s4",
+          "title": "Add 'Link Treatment' action on appointment detail page",
           "done": false
         }
       ]
