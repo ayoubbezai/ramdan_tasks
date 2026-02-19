@@ -336,6 +336,7 @@ export default function App() {
   const [sort, setSort] = useState("none");
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [viewMode, setViewMode] = useState("workflow"); // "workflow" or "category"
   const drag = useRef(null);
   const dragSource = useRef({id:null,column:null,index:null});
   const dragTarget = useRef({column:null,index:null});
@@ -458,6 +459,7 @@ export default function App() {
   }).sort((a,b)=>sort==="due"?(a.due||"9")<(b.due||"9")?-1:1:sort==="priority"?PRIS.indexOf(a.priority)-PRIS.indexOf(b.priority):0);
 
   const byCol = id => fil.filter(t=>t.column===id);
+  const byCat = cat => fil.filter(t=>t.category===cat);
   const total = tasks.length, done = tasks.filter(t=>t.column==="done").length;
   const tsub = tasks.reduce((a,t)=>a+(t.subtasks?.length||0),0);
   const dsub = tasks.reduce((a,t)=>a+(t.subtasks?.filter(s=>s.done).length||0),0);
@@ -520,6 +522,17 @@ export default function App() {
           <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search tasks..."
             style={{...iStyle,paddingLeft:28,fontSize:11,background:"#080d18",border:"1px solid #111d30"}}/>
         </div>
+        <div style={{display:"flex",gap:6,background:"#080d18",border:"1px solid #111d30",borderRadius:7,padding:3}}>
+          <button onClick={()=>setViewMode("workflow")} style={{background:viewMode==="workflow"?"#6366f1":"transparent",color:viewMode==="workflow"?"#fff":"#64748b",border:"none",borderRadius:5,padding:"5px 12px",fontSize:11,fontWeight:600,cursor:"pointer",transition:"all .15s"}}>
+            📋 Workflow
+          </button>
+          <button onClick={()=>setViewMode("category")} style={{background:viewMode==="category"?"#6366f1":"transparent",color:viewMode==="category"?"#fff":"#64748b",border:"none",borderRadius:5,padding:"5px 12px",fontSize:11,fontWeight:600,cursor:"pointer",transition:"all .15s"}}>
+            🎯 Category
+          </button>
+          <button onClick={()=>setViewMode("sections")} style={{background:viewMode==="sections"?"#6366f1":"transparent",color:viewMode==="sections"?"#fff":"#64748b",border:"none",borderRadius:5,padding:"5px 12px",fontSize:11,fontWeight:600,cursor:"pointer",transition:"all .15s"}}>
+            📑 Sections
+          </button>
+        </div>
         <Sel v={fCat} onChange={setFCat}><option value="All">All Categories</option>{CATS.map(c=><option key={c}>{c}</option>)}</Sel>
         <Sel v={fPri} onChange={setFPri}><option value="All">All Priorities</option>{PRIS.map(p=><option key={p}>{p}</option>)}</Sel>
         <Sel v={fLbl} onChange={setFLbl}><option value="All">All Labels</option>{ALL_LABELS.map(l=><option key={l}>{l}</option>)}</Sel>
@@ -531,19 +544,109 @@ export default function App() {
 
       {/* Board */}
       <div style={{padding:"18px 20px",overflowX:"auto",minHeight:"calc(100vh - 106px)"}}>
-        <div style={{display:"flex",gap:14,minWidth:"fit-content",alignItems:"stretch"}}>
-          {COLUMNS.map(col=>(
-            <Col key={col.id} col={col} tasks={byCol(col.id)} draggingId={drag.current}
-              onDragStart={handleDragStart}
-              onDragOver={handleDragOver}
-              onDrop={handleDrop}
-              onEdit={t=>setModal({mode:"edit",task:t})}
-              onDelete={id=>setDelId(id)}
-              onTogSub={togSub}
-              onAdd={colId=>setModal({mode:"add",col:colId})}
-            />
-          ))}
-        </div>
+        {viewMode === "workflow" ? (
+          <div style={{display:"flex",gap:14,minWidth:"fit-content",alignItems:"stretch"}}>
+            {COLUMNS.map(col=>(
+              <Col key={col.id} col={col} tasks={byCol(col.id)} draggingId={drag.current}
+                onDragStart={handleDragStart}
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
+                onEdit={t=>setModal({mode:"edit",task:t})}
+                onDelete={id=>setDelId(id)}
+                onTogSub={togSub}
+                onAdd={colId=>setModal({mode:"add",col:colId})}
+              />
+            ))}
+          </div>
+        ) : viewMode === "category" ? (
+          <div style={{display:"flex",flexDirection:"column",gap:24}}>
+            {CATS.map(cat=>{
+              const catTasks = byCat(cat);
+              if (catTasks.length === 0 && fCat !== "All" && fCat !== cat) return null;
+              const colors = CAT_CLR[cat] || CAT_CLR.Dev;
+              const catDone = catTasks.filter(t=>t.column==="done").length;
+              const catProgress = catTasks.length ? Math.round((catDone/catTasks.length)*100) : 0;
+              
+              return (
+                <div key={cat} style={{background:"#0b1120",border:"1px solid #1e2d40",borderLeft:`4px solid ${colors.ring}`,borderRadius:12,padding:20}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
+                    <div>
+                      <h3 style={{margin:0,fontSize:16,fontWeight:800,color:"#c4d3e8",marginBottom:6}}>{cat}</h3>
+                      <div style={{fontSize:11,color:"#334155"}}>{catDone} of {catTasks.length} completed • {catProgress}%</div>
+                    </div>
+                    <button onClick={()=>{const t={title:"",desc:"",category:cat,priority:"Medium",due:"",assignee:"",branch:"feat/appointment-workflow",labels:[],column:"today",subtasks:[]};setModal({mode:"edit",task:t});}} style={{...bPri,fontSize:11,padding:"6px 14px"}}>+ Add Task</button>
+                  </div>
+                  <div style={{height:4,borderRadius:99,background:"#111d30",overflow:"hidden",marginBottom:20}}>
+                    <div style={{height:"100%",width:`${catProgress}%`,background:colors.ring,borderRadius:99,transition:"width .4s"}}/>
+                  </div>
+                  <div style={{display:"flex",gap:14,overflowX:"auto",paddingBottom:4}}>
+                    {COLUMNS.map(col=>{
+                      const colTasks = catTasks.filter(t=>t.column===col.id);
+                      return (
+                        <div key={col.id} style={{flex:"0 0 280px",minWidth:260}}>
+                          <div style={{padding:"8px 12px",background:"#080d18",borderRadius:8,marginBottom:8,borderBottom:`2px solid ${col.accent}`}}>
+                            <div style={{display:"flex",alignItems:"center",gap:6}}>
+                              <div style={{width:6,height:6,borderRadius:"50%",background:col.accent}}/>
+                              <span style={{fontSize:10,fontWeight:700,color:"#4a6080",letterSpacing:"0.05em",textTransform:"uppercase"}}>{col.label}</span>
+                              <span style={{fontSize:10,fontWeight:700,color:col.accent,marginLeft:"auto"}}>{colTasks.length}</span>
+                            </div>
+                          </div>
+                          <div 
+                            onDragOver={e=>{e.preventDefault();}}
+                            onDrop={e=>{e.preventDefault();handleDrop(col.id,-1);}}
+                            style={{display:"flex",flexDirection:"column",gap:8,minHeight:100,padding:8,borderRadius:8,border:"1px dashed #0e1825"}}>
+                            {colTasks.map((t,idx)=>(
+                              <div key={t.id}
+                                draggable
+                                onDragStart={()=>handleDragStart(t.id,col.id,idx)}
+                                onDragOver={e=>{e.preventDefault();e.stopPropagation();handleDragOver(col.id,idx);}}
+                                onDrop={e=>{e.preventDefault();e.stopPropagation();handleDrop(col.id,idx);}}
+                                style={{opacity:drag.current===t.id?0.3:1,cursor:"grab"}}>
+                                <Card task={t} onEdit={t=>setModal({mode:"edit",task:t})} onDelete={id=>setDelId(id)} onTogSub={togSub}/>
+                              </div>
+                            ))}
+                            {colTasks.length===0&&<div style={{padding:20,textAlign:"center",color:"#111d30",fontSize:10,fontStyle:"italic"}}>No tasks</div>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div style={{display:"flex",flexDirection:"column",gap:24}}>
+            {CATS.map(cat=>{
+              const catTasks = byCat(cat);
+              if (catTasks.length === 0 && fCat !== "All" && fCat !== cat) return null;
+              const colors = CAT_CLR[cat] || CAT_CLR.Dev;
+              
+              return (
+                <div key={cat} style={{marginBottom:20}}>
+                  <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,paddingLeft:4}}>
+                    <div style={{width:4,height:24,borderRadius:99,background:colors.ring}}/>
+                    <h3 style={{margin:0,fontSize:18,fontWeight:800,color:"#c4d3e8",letterSpacing:"-0.02em"}}>{cat}</h3>
+                    <span style={{fontSize:11,color:"#334155",fontWeight:600}}>({catTasks.length} tasks)</span>
+                  </div>
+                  <div style={{display:"flex",gap:14,overflowX:"auto",paddingBottom:4}}>
+                    {COLUMNS.map(col=>(
+                      <Col key={`${cat}-${col.id}`} col={col} tasks={catTasks.filter(t=>t.column===col.id)} draggingId={drag.current}
+                        onDragStart={handleDragStart}
+                        onDragOver={handleDragOver}
+                        onDrop={handleDrop}
+                        onEdit={t=>setModal({mode:"edit",task:t})}
+                        onDelete={id=>setDelId(id)}
+                        onTogSub={togSub}
+                        onAdd={colId=>{const t={title:"",desc:"",category:cat,priority:"Medium",due:"",assignee:"",branch:"feat/appointment-workflow",labels:[],column:colId,subtasks:[]};setModal({mode:"edit",task:t});}}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Legend */}
